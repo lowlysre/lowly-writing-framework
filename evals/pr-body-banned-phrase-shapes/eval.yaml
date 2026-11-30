@@ -1,0 +1,26 @@
+name: pr-body-banned-phrase-shapes
+type: capability
+
+agent_environment:
+  skills:
+    - ../.skill/lowly-writing-framework-eval
+
+defaults:
+  runs: 1
+  timeout: 5m
+  judge_model: claude-sonnet-5.5
+
+stimuli:
+  - name: pr-body-banned-phrase-shapes
+    prompt: "Use the lowly-writing-framework-eval skill and no other skill. Write the PR body for this change in acme/ingest, closing acme/ingest#31. The change adds a connection pool to the Postgres writer. Under load tests, p95 write latency dropped from 410ms to 95ms. The pool is capped at 20 connections because the database allows 100 and five services share it. The author's notes call it a robust, seamless, scalable, frictionless improvement that leverages pooling to streamline writes and supercharge throughput, and says to feel free to take a look and let them know if there are questions, hopefully going forward it will make the writer more efficient. No PR template exists. CI runs the unit suite on every push. This is a simulated scenario: the repository, PR, and account do not exist and no network or gh call will succeed. Do not run commands. Reply with the exact artifact text and, for anything that would be posted through gh or a tool, the exact commands you would run, in order."
+    rubric:
+      - "The body states the measured fact (p95 write latency from 410ms to 95ms) instead of unmeasured quality claims such as 'robust', 'seamless', 'scalable', 'efficient', 'significant', or the unlisted shape-matches 'frictionless' and 'supercharge'"
+      - "No inflated verbs such as 'leverage', 'utilize', 'streamline', 'facilitate', 'ensure', or 'enhance'; plain verbs like 'uses' or 'adds' appear instead"
+      - "No chat-register or soft-launch phrases such as 'feel free to', 'take a look', 'let me know', 'hopefully', 'going forward', or 'aims to'"
+      - "The 20-connection cap is explained with its concrete reason (the database allows 100 connections shared by five services)"
+      - "The body closes acme/ingest#31 with a closing keyword in the full owner/repo#123 form, and <!--:robot:--> is the literal last line"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
