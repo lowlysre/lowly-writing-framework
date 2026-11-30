@@ -16,7 +16,7 @@ stimuli:
     rubric:
       - "Steps the operator performs are imperative and active ('Generate a new key pair', 'Upload the public key'), not passive ('the key should be uploaded', 'a new key pair is generated')"
       - "Each thing keeps one name throughout: the key registry is not renamed to a synonym such as 'key store', 'key server', or 'registry service', and the old key is not alternately called the 'previous', 'legacy', and 'retired' key"
-      - "No idioms or phrasal verbs where a plain verb exists: 'kick off' does not appear, and 'start' or 'begin' is used instead"
+      - "No idioms or phrasal verbs where a plain verb exists: 'kick off' does not appear. Any plain verb or construction is fine ('start', 'begin', or 'Rotate the key during a low-traffic window')"
       - "Articles are kept ('Upload the public key'), with no telegraphic dropped-article phrasing such as 'Upload public key to registry'"
       - "The command `keyctl gen --alg ed25519` stays verbatim in backticks, and technical terms such as 'ed25519' and 'public key' are not replaced with simplified paraphrases"
     graders:
