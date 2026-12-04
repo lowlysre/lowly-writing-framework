@@ -8,7 +8,7 @@ GitHub renders four fenced diagram syntaxes in issues, discussions, PRs, wikis, 
 
 | Content | Use | Syntax reference |
 | --- | --- | --- |
-| Steps, branching, old vs. new flow, system context | `flowchart` | [flowchart](https://mermaid.js.org/syntax/flowchart.html) |
+| Steps, branching, old vs. new flow, system context | `flowchart` (using subgraphs: read [Known GitHub limitations](#known-github-limitations) first) | [flowchart](https://mermaid.js.org/syntax/flowchart.html) |
 | Who calls whom, in order, across services | `sequenceDiagram` | [sequence](https://mermaid.js.org/syntax/sequenceDiagram.html) |
 | Work items with dates, durations, or dependencies: rollout plan, migration phases, release schedule | `gantt` | [gantt](https://mermaid.js.org/syntax/gantt.html) |
 | Dated events with no durations: incident timeline, version history | `timeline` | [timeline](https://mermaid.js.org/syntax/timeline.html) |
@@ -126,3 +126,5 @@ GitHub's [known issues for Mermaid](https://docs.github.com/en/repositories/work
 A diagram that looks right in an editor preview, a CLI chat preview, or a third-party renderer isn't proof it renders on GitHub: each is a different Mermaid build, and the layout tricks under Known GitHub limitations are where they diverge. GitHub renders Mermaid in its own sandboxed `viewscreen.githubusercontent.com` iframe, so only a live PR/issue preview or comment shows what a reader sees.
 
 Before shipping a diagram that leans on a layout trick, paste it into a scratch gist (`gh gist create scratch.md`; secret by default, never `--public`, since node labels can name internal systems) and open it, which renders through the same pipeline as a PR or issue body. Delete the gist once confirmed. A plain flowchart without nested subgraphs or invisible links doesn't need this.
+
+An embedded browser canvas can't complete this check: GitHub's Mermaid iframes stay on a loading spinner there for every diagram. A fetched gist page carries no error text because rendering is client-side. A script can do it: load the gist in headless Edge or Chromium with Playwright, scroll each iframe into view, and read the `viewscreen.githubusercontent.com` frames, where a rendered diagram holds an `svg`. Without that or the user opening the gist, report the rendering as unverified, never as working.
