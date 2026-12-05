@@ -5,7 +5,8 @@
   "scripts": {
     "tokens": "node .github/scripts/token-badges.mjs",
     "evals:lint": "node .github/scripts/run-evals.mjs lint",
-    "evals": "node .github/scripts/run-evals.mjs eval --require-pass"
+    "evals": "node .github/scripts/run-evals.mjs eval --require-pass",
+    "evals:yeet-yeerk": "node .github/scripts/run-evals.mjs eval --require-pass -e evals/yeet-yeerk/eval.yaml"
   },
   "devDependencies": {
     "@microsoft/vally-cli": "^0.21.0",
