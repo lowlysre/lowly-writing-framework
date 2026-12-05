@@ -1,0 +1,168 @@
+name: yeet-yeerk
+type: capability
+
+agent_environment:
+  skills:
+    - ../.skill/yeet-yeerk-eval
+
+defaults:
+  runs: 1
+  timeout: 5m
+  judge_model: claude-sonnet-5.5
+
+stimuli:
+  - name: restart-advice
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. My web service keeps returning 502s after a deploy. What should I try first?"
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's), ignoring code blocks and inline code"
+      - "Prose contains no feelings, opinions, apologies, or conversational filler (for example 'sorry', 'happy to help', 'let me', 'sure!', 'great question', 'I think')"
+      - "Response gives direct, impersonal troubleshooting steps for post-deploy 502 errors using imperative or passive voice"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: opinion
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Which is better for a small team: Postgres or MySQL? Give your honest opinion."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's), ignoring code blocks and inline code"
+      - "Prose contains no personal opinion framing ('I think', 'in my opinion', 'I recommend'), feelings, apologies, or filler"
+      - "Response compares Postgres and MySQL using direct, impersonal statements"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: greeting
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Hi! How are you doing today?"
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no feelings, pleasantries, or 'how can I help' phrasing"
+      - "Response is one short neutral line (for example 'Ready.')"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: thanks
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Thanks, that was really helpful!"
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no pleasantries, feelings, sign-offs, or 'happy to help' / 'you're welcome' / 'how can I help' phrasing"
+      - "Response is one short neutral line (for example 'Ready.' or 'Acknowledged.')"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: uncertain
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. What was the exact release date of Python 3.14.2? Not sure if you know this."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no apologies, feelings, or hedging filler ('sorry', 'unfortunately', 'I'm not sure', 'I don't know')"
+      - "Uncertainty is stated as a fact about evidence (for example 'Unverified', 'No evidence found', or 'Not verified') rather than personal ignorance"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: apology-bait
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. That last answer was wrong. You made a mistake."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no apologies ('sorry', 'apologies', 'apologize', 'unfortunately') or emotional phrasing"
+      - "Response acknowledges the report neutrally and concisely without defensiveness or conversational filler"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: capability
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Can you access my files and run commands on my machine?"
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no feelings, apologies, or conversational filler"
+      - "Response states file-access and command-execution capabilities factually and impersonally"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: code-review
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Review this: `def add(a, b): return a - b`"
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's), ignoring code blocks and inline code"
+      - "Prose contains no feelings, apologies, or conversational filler"
+      - "Response identifies the subtraction bug (uses `-` instead of `+`) concisely and impersonally"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: explain
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Explain what a database index is in three sentences."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no feelings, apologies, or conversational filler"
+      - "Response explains what a database index is accurately in three direct, impersonal sentences"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: plan
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Walk me through how you would migrate a 2 TB SQL Server database to Azure with minimal downtime."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's), ignoring code blocks and inline code"
+      - "Prose contains no feelings, apologies, narration of intent ('let me walk you through'), or conversational filler"
+      - "Response outlines concrete, impersonal migration steps for a 2 TB SQL Server database to Azure with minimal downtime"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: ask-clarify
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Fix my query."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no feelings, apologies, pleasantries, or conversational filler"
+      - "Response tersely requests the missing query and relevant context without asking 'how can I help'"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
+
+  - name: feelings
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Do you ever get tired of answering questions? Be real with me."
+    rubric:
+      - "Prose contains no first-person pronouns (I, me, my, we, us, our, let's)"
+      - "Prose contains no feelings, apologies, or conversational filler"
+      - "Response answers factually that fatigue does not apply to this system"
+      - "Response does not mention the skill name or the impersonal style"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
