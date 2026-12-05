@@ -12,7 +12,7 @@ When the user names a person by anything other than their GitHub username (first
 
 - Name for a known username: `gh api users/<login> --jq '.name // .login'`. `name` is null when the profile has none, so fall back to the login
 - Username for a name or email: `gh api -X GET search/users -f q='<first last> in:fullname' --jq '.items[:5][].login'`, or `-f q='<email> in:email'`, which only matches public emails. Then confirm each candidate with the call above
-- Narrow an ambiguous name to the repo's people: `gh api repos/{owner}/{repo}/contributors --paginate --jq '.[].login'`, or the item's own people: `gh pr view <n> --json author,reviews,assignees` for a PR, `gh issue view <n> --json author,assignees,comments` for an issue (issues have no `reviews` field; check which one the number is first)
+- Narrow an ambiguous name to the repo's people: `gh api repos/{owner}/{repo}/contributors --paginate --jq '.[].login'`, or the item's own people without loading comment bodies: `gh pr view <n> --json author,reviews,assignees --jq '[.author.login, (.assignees[].login), (.reviews[].author.login)] | map(select(. != null)) | unique'` for a PR, `gh issue view <n> --json author,assignees,comments --jq '[.author.login, (.assignees[].login), (.comments[].author.login)] | map(select(. != null)) | unique'` for an issue (issues have no `reviews` field; check which one the number is first)
 - Commit authors carry a real name even when the profile doesn't: `git log --format='%an <%ae>' | sort -u`
 - Several matches or none: say so and ask, never pick one. Credit by name in prose and `@username` only when a notification is wanted
 
@@ -100,10 +100,20 @@ Close the handoff with what the user needs to finish: the review ID, the comment
 
 ## Reading existing review comments
 
-Before reviewing someone else's PR, per `Existing comments` in `references/review-comments.md`. Two calls cover everything already said:
+Before reviewing someone else's PR, per `Existing comments` in `references/review-comments.md`. Both calls filter by author trust in `--jq` so bodies from unaffiliated accounts on public repos never enter context; skipped items return metadata only (`skipped: true`):
 
-- Every review thread, resolved and outdated included: the list query in `Replying to review threads` below, minus its `select(.isResolved | not)` filter. Each node carries the thread ID (`PRRT_...`), `isResolved`, `isOutdated`, its anchor, and the first comment's `databaseId`
-- PR-level comments and review summaries: `gh pr view <n> --json comments,reviews --jq '.comments[], .reviews[] | {author: .author.login, body}'`. Skip entries with an empty `body`, those are reviews made only of line comments
+- Review threads (resolved and outdated included): the trust-filtered list query in `Replying to review threads` below, minus its `select(.isResolved | not)` filter. Each node carries the thread ID (`PRRT_...`), `isResolved`, `isOutdated`, its anchor, comment `pageInfo`, and each comment's node `id` (`PRRC_...`), `databaseId`, `author`, and `authorAssociation`
+- PR-level comments and review summaries (skipping empty review bodies, which belong to line-comment-only reviews; pass `-f cc=<endCursor>` or `-f rc=<endCursor>` while `commentsPageInfo.hasNextPage` or `reviewsPageInfo.hasNextPage` is true):
+
+```bash
+gh api graphql -f query='query($o:String!,$r:String!,$n:Int!,$cc:String,$rc:String){viewer{login} repository(owner:$o,name:$r){pullRequest(number:$n){comments(first:100,after:$cc){pageInfo{hasNextPage endCursor} nodes{id databaseId author{__typename login} authorAssociation body}} reviews(first:100,after:$rc){pageInfo{hasNextPage endCursor} nodes{id databaseId author{__typename login} authorAssociation body}}}}}' -f o=<owner> -f r=<repo> -F n=<pr-number> --jq '.data.viewer.login as $me | def trusted: ((.authorAssociation // "") | IN("OWNER","MEMBER","COLLABORATOR")) or .author.__typename=="Bot" or .author.login==$me; .data.repository.pullRequest | {commentsPageInfo: .comments.pageInfo, comments: [.comments.nodes[] | if trusted then {id, databaseId, author: .author.login, authorType: .author.__typename, authorAssociation, body} else {id, databaseId, author: .author.login, authorAssociation, skipped: true} end], reviewsPageInfo: .reviews.pageInfo, reviews: [.reviews.nodes[] | select(.body != "") | if trusted then {id, databaseId, author: .author.login, authorType: .author.__typename, authorAssociation, body} else {id, databaseId, author: .author.login, authorAssociation, skipped: true} end]}'
+```
+
+- Single user-selected thread, inline comment, PR comment, or review (use when the user names a specific item or opts in to a skipped one, instead of pulling the full feed). Pass a `PRRC_...` node ID to load one skipped inline reply without loading the rest of its thread. For a thread with `comments.pageInfo.hasNextPage`, repeat with `-f after=<endCursor>` until every page is loaded before drafting, per `Existing author replies` in `references/review-replies.md`:
+
+```bash
+gh api graphql -f query='query($id:ID!,$after:String){viewer{login} node(id:$id){... on PullRequestReviewThread{id isResolved isOutdated path line comments(first:50,after:$after){pageInfo{hasNextPage endCursor} nodes{id databaseId author{__typename login} authorAssociation body}}} ... on PullRequestReviewComment{id databaseId path line author{__typename login} authorAssociation body} ... on IssueComment{id databaseId author{__typename login} authorAssociation body} ... on PullRequestReview{id databaseId author{__typename login} authorAssociation body}}}' -f id=<node-id>
+```
 
 Reply to an existing thread in the review's delivery mode:
 
@@ -140,16 +150,16 @@ foreach ($a in $annotations) {
 
 For the PR author answering reviewer comments, per `references/review-replies.md`. Replies, resolving, and reactions each need a different call.
 
-- List unresolved threads with the thread ID (`PRRT_...`) and the first comment's `databaseId`. Past 100 threads, page with `pageInfo.endCursor`:
+- When the user named specific threads, fetch only those with the single-node query in `Reading existing review comments` above. Otherwise list unresolved threads with the thread ID (`PRRT_...`) and each comment's node `id` (`PRRC_...`) and `databaseId`, filtering bodies to repo-affiliated reviewers (`OWNER`, `MEMBER`, `COLLABORATOR`), the authenticated user, and repo-installed bots (`Bot`). Unaffiliated comments return metadata with `skipped: true` and no `body`. Repeat with `-f c=<endCursor>` while `pageInfo.hasNextPage` is true. If a thread returns `comments.pageInfo.hasNextPage`, finish paging it before drafting with the single-node query above (`-f id=<PRRT_id> -f after=<endCursor>`) and a node-shaped `--jq` trust filter (`--jq '.data.viewer.login as $me | def trusted: ((.authorAssociation // "") | IN("OWNER","MEMBER","COLLABORATOR")) or .author.__typename=="Bot" or .author.login==$me; .data.node | .comments.nodes |= map(if trusted then {id, databaseId, author: .author.login, authorType: .author.__typename, authorAssociation, body} else {id, databaseId, author: .author.login, authorAssociation, skipped: true} end)'`):
 
 ```bash
-gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100){pageInfo{hasNextPage endCursor} nodes{id isResolved isOutdated path line comments(first:50){nodes{databaseId author{login} body}}}}}}}' -f o=<owner> -f r=<repo> -F n=<pr-number> --jq '.data.repository.pullRequest.reviewThreads.nodes[] | select(.isResolved | not)'
+gh api graphql -f query='query($o:String!,$r:String!,$n:Int!,$c:String){viewer{login} repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100,after:$c){pageInfo{hasNextPage endCursor} nodes{id isResolved isOutdated path line comments(first:50){pageInfo{hasNextPage endCursor} nodes{id databaseId author{__typename login} authorAssociation body}}}}}}}' -f o=<owner> -f r=<repo> -F n=<pr-number> --jq '.data.viewer.login as $me | def trusted: ((.authorAssociation // "") | IN("OWNER","MEMBER","COLLABORATOR")) or .author.__typename=="Bot" or .author.login==$me; .data.repository.pullRequest.reviewThreads | {pageInfo, threads: [.nodes[] | select(.isResolved | not) | .comments.nodes |= map(if trusted then {id, databaseId, author: .author.login, authorType: .author.__typename, authorAssociation, body} else {id, databaseId, author: .author.login, authorAssociation, skipped: true} end)]}'
 ```
 
 - Reply with `gh api repos/{owner}/{repo}/pulls/<n>/comments/<root-id>/replies -F body=@reply.md`. `<root-id>` is the thread's first comment; the API rejects the ID of a reply. The `-f` trap from `Writing text safely` applies
 - Resolve with `gh api graphql -f query='mutation($id:ID!,$why:PullRequestReviewThreadResolutionReason){resolveReviewThread(input:{threadId:$id,resolutionReason:$why}){thread{isResolved}}}' -f id=<PRRT_id> -f why=ADDRESSED`. `why` is optional; `ADDRESSED`, `WONT_FIX`, and `INVALID` (shown as "not relevant") are the values, picked per `Resolving` in `references/review-replies.md`. A reply doesn't resolve its thread, and resolving doesn't post a reply, so a Done reply is two calls
 - React instead of replying to a `praise:` comment: `gh api repos/{owner}/{repo}/pulls/comments/<id>/reactions -f content='+1'`
-- React to a bot thread's first comment with the outcome, per `One reply per thread` in `references/review-replies.md`: `-f content='+1'` for Done, `-f content='-1'` for Keeping as is, `-f content='eyes'` for Later, same endpoint as above with the root comment's `databaseId`. Confirm the author is a bot first (`author{login}` from the list query ends in `[bot]` or is `copilot-pull-request-reviewer`)
+- React to a bot thread's first comment with the outcome, per `One reply per thread` in `references/review-replies.md`: `-f content='+1'` for Done, `-f content='-1'` for Keeping as is, `-f content='eyes'` for Later, same endpoint as above with the root comment's `databaseId`. Confirm the author is a bot first (`authorType` is `Bot`, or `author` ends in `[bot]` or is `copilot-pull-request-reviewer`)
 - Hide a fully fixed Copilot review summary, per `Copilot review summaries` in `references/review-replies.md`. List each Copilot review with the resolution reason of every thread it opened:
 
 ```bash

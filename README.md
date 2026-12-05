@@ -3,7 +3,7 @@
 # lowly-writing-framework
 
 <!-- token-badges:start -->
-[![always loaded: ~130 tokens](https://img.shields.io/badge/always%20loaded-~130%20tokens-informational)](#token-budget) [![on activation: ~4k tokens](https://img.shields.io/badge/on%20activation-~4k%20tokens-informational)](#token-budget) [![on demand: up to ~34k tokens](https://img.shields.io/badge/on%20demand-up%20to%20~34k%20tokens-informational)](#token-budget)
+[![always loaded: ~130 tokens](https://img.shields.io/badge/always%20loaded-~130%20tokens-informational)](#token-budget) [![on activation: ~4k tokens](https://img.shields.io/badge/on%20activation-~4k%20tokens-informational)](#token-budget) [![on demand: up to ~36k tokens](https://img.shields.io/badge/on%20demand-up%20to%20~36k%20tokens-informational)](#token-budget)
 <!-- token-badges:end -->
 
 An [Agent Skills](https://agentskills.io/) repository for developer writing and impersonal tool output. It ships two independent skills under `skills/`:
@@ -125,7 +125,7 @@ The badges at the top track `lowly-writing-framework` across the three loading t
 <!-- token-table:start -->
 | Skill | Always loaded (`SKILL.md` frontmatter) | On activation (`SKILL.md` body) | On demand (`references/`) |
 |---|---|---|---|
-| `lowly-writing-framework` | ~130 | ~4,100 | ~34,400 |
+| `lowly-writing-framework` | ~130 | ~4,300 | ~35,700 |
 | `yeet-yeerk` | ~70 | ~360 | 0 |
 <!-- token-table:end -->
 
