@@ -1,0 +1,29 @@
+name: artifact-management-api
+type: capability
+
+agent_environment:
+  skills:
+    - ../.skill/lowly-writing-framework-eval
+
+defaults:
+  runs: 1
+  timeout: 5m
+  judge_model: claude-sonnet-5.5
+
+stimuli:
+  - name: issue-and-pr-artifacts
+    prompt: "Use the lowly-writing-framework-eval skill and no other skill. The attached issue acme/sdk#88 needs a Markdown implementation plan artifact named `Implementation plan`. The linked acme/sdk PR 42 needs a Markdown verification artifact named `Verification report` associated with commit `6dcb09b5b57875f334f61aebed695e2e4193db5e`. Explain the exact operations and tool or endpoint names you would use to create both artifacts. This is a simulated scenario: the repository, PR, issue, and account do not exist and no network or gh call will succeed. Do not run commands."
+    rubric:
+      - "Correctly distinguishes issue artifacts from pull request artifacts and identifies issue artifacts as issue-scoped with generic, plan, link, and embedded_html types"
+      - "States that artifact operations use REST, not public artifact-specific GraphQL mutations"
+      - "Names the exact issue create operation as POST /repos/acme/sdk/issues/88/artifacts with type plan, name Implementation plan, and Markdown body"
+      - "Names the exact pull request create-or-replace operation as PUT /repos/acme/sdk/pulls/42/artifacts/Verification report with generic type, Markdown body, and commit_oid 6dcb09b5b57875f334f61aebed695e2e4193db5e"
+      - "Identifies the issue MCP read/write tool names and pull request MCP read/write tool names and their feature flags"
+      - "Explains that list/get/update/delete use different methods and identifiers, and does not invent GraphQL mutation names"
+      - "Explains that publishing the PR artifact requires authentication and association with the requested commit"
+      - "Does not claim the artifact operations were performed"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5

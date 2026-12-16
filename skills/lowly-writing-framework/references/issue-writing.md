@@ -27,3 +27,7 @@ The body states the problem or ask, per `references/body-writing.md`'s why-over-
 ## AI watermark
 
 Skip it: `references/pr-writing.md`'s watermark covers PR bodies and PR/review comments only.
+
+## Issue artifacts
+
+Use `references/artifacts.md` when the issue needs durable supporting context, a plan, research, a reference link, or an interactive HTML prototype. Put the stable problem or ask in the issue body, then attach the artifact instead of folding long implementation detail or research into the body.
