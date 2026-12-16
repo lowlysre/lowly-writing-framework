@@ -2,6 +2,12 @@
 
 Loaded from `SKILL.md` whenever posting or editing a PR title/body, PR/issue comment, or any other GitHub-hosted text directly through the `gh` CLI. Structured-parameter tools (`create_pull_request`, `update_pull_request`, `reply_to_comment`, etc.) sidestep everything on this page, they never touch a shell string. They don't sidestep `references/self-check.md`: run it against the body before every `update_pull_request` call the same as before a `gh pr edit`, a structured tool is still a live edit to the PR.
 
+## Artifact CLI mechanics
+
+For issue artifacts, use GitHub CLI 2.103.0 or later. `gh issue artifact create`, `list`, `view`, `edit`, and `delete` manage issue-scoped artifacts. Create with `--body-file`, edit with `--body-file`, and restore an earlier version with `--restore-version`; links require an HTTP(S) URL. `gh issue artifact delete` permanently deletes the artifact and its version history, and `--yes` skips confirmation in a non-interactive shell. Re-fetch or list the artifact after an edit or deletion attempt.
+
+For pull request artifacts, use the `gh-pr-artifact` extension. `gh pr-artifact publish PULL-REQUEST-URL --name NAME --body-file report.md` publishes Markdown, and a positional HTML file publishes an HTML artifact. Add `--attach` for each referenced image or video and `--commit COMMIT-OID` to associate a full commit instead of the current PR head. Publishing the same name replaces the authenticated caller's existing artifact.
+
 ## Reading state before you edit
 
 Before editing an existing PR title/body, issue body, or any other live GitHub text, always fetch the current text first (`gh pr view <n> --json title,body`, `gh issue view <n> --json body`, `gh discussion view <n> --json title,body`), never from an earlier draft in the conversation. The user may have hand-tweaked it since, and writing from a stale copy silently reverts their edits. Apply the change to the fetched text, preserving everything else.

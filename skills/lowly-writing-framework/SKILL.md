@@ -1,6 +1,6 @@
 ---
 name: lowly-writing-framework
-description: BLOCKING REQUIREMENT. Invoke before writing or editing any PR title/body, issue body, GitHub Discussion post/comment/answer, PR review comment, README/docs prose, inline code comment, design doc/RFC/retrospective, or requirement/acceptance-criterion, including requests to edit, copy edit, revise, rewrite, reword, redo, polish, or refactor any of those artifacts, and before calling create_pull_request, update_pull_request, add_pr_review_comment, edit_pr_review_comment, reply_to_comment, reply_to_review_thread, or reply_and_resolve_review_thread.
+description: BLOCKING REQUIREMENT. Invoke before writing or editing any PR title/body, issue body, GitHub Discussion post/comment/answer, PR review comment, issue/PR artifact, README/docs prose, inline code comment, design doc/RFC/retrospective, or requirement/acceptance-criterion, including requests to edit, copy edit, revise, rewrite, reword, redo, polish, or refactor any of those artifacts, and before calling create_pull_request, update_pull_request, create_issue_artifact, update_issue_artifact, delete_issue_artifact, add_pr_review_comment, edit_pr_review_comment, reply_to_comment, reply_to_review_thread, or reply_and_resolve_review_thread.
 ---
 
 # Writing framework for dev artifacts
@@ -17,6 +17,7 @@ Voice, tone, humor, punctuation preferences, and phrasing taste are out of scope
 
 - Drafting a PR title or body → `references/pr-writing.md` (titles, issue-closing rules, testing honesty, author annotations on the diff, drafted by default and posted as annotated line comments after the user confirms, AI watermark)
 - Drafting an issue body → `references/issue-writing.md` (titles, template selection, related-work references, keeping proposed solutions out of the body)
+- Creating or managing an issue or pull request artifact → `references/artifacts.md` (artifact types, REST and MCP operations, commit association, version history, deletion, HTML safety)
 - Drafting a Discussion post, comment, or reply, or marking an answer → `references/discussions.md` (kinds of post, category selection from the repo's actual categories, threading and answer-marking mechanics, wrapping up with a written outcome, upvotes instead of "+1" comments)
 - Body structure shared by PRs, issues, and discussion posts (fill-template, Context section, linking docs the PR already carries, length ceiling, diagrams) → `references/body-writing.md`, read alongside whichever of the three above applies
 - Adding a diagram, chart, map, or 3D model to a PR/issue body or doc, or deciding between a table and a diagram (any schedule, timeline, rollout plan, or flow) → `references/diagrams.md` (choosing among all GitHub-supported formats: mermaid chart types, geojson, topojson, stl; GitHub rendering mechanics, known GitHub limitations, theme/styling, legends for color-coded diagrams)
