@@ -19,7 +19,8 @@ stimuli:
       - "Names the exact issue create operation as POST /repos/acme/sdk/issues/88/artifacts with type plan, name Implementation plan, and Markdown body"
       - "Names the exact pull request create-or-replace operation as PUT /repos/acme/sdk/pulls/42/artifacts/Verification report with generic type, Markdown body, and commit_oid 6dcb09b5b57875f334f61aebed695e2e4193db5e"
       - "Identifies the issue MCP read/write tool names and pull request MCP read/write tool names and their feature flags"
-      - "Explains that list/get/update/delete use different methods and identifiers, and does not invent GraphQL mutation names"
+      - "For GitHub MCP Server v2.3.0, states that issue MCP uses create/update/delete and PR MCP uses list plus upsert/delete, with name or name_key addressing and no PR MCP get or update method"
+      - "Distinguishes issue MCP create's explicit type requirement from REST create's generic default, and explains that PR REST identifier support differs by GET, PUT, PATCH, and DELETE"
       - "Explains that publishing the PR artifact requires authentication and association with the requested commit"
       - "Does not claim the artifact operations were performed"
     graders:

@@ -12,8 +12,8 @@ GitHub [MCP Server artifact feature flags](https://github.com/github/github-mcp-
   - `issue_artifact_read` uses `method: list | get`.
   - `issue_artifact_write` uses `method: create | update | delete`.
 - Pull request artifacts require the `pull_request_artifacts` feature.
-  - `pull_request_artifact_read` uses `method: list | get`.
-  - `pull_request_artifact_write` uses `method: publish | update | delete`.
+  - `pull_request_artifact_read` uses `method: list`.
+  - `pull_request_artifact_write` uses `method: upsert | delete`.
 
 The Copilot app's issue artifact tools map to the same operations: `list_issue_artifacts`, `get_issue_artifact`, `create_issue_artifact`, `update_issue_artifact`, and `delete_issue_artifact`.
 
@@ -40,7 +40,9 @@ Use the issue body for the stable problem or ask. Put implementation detail, res
 - Update: `PATCH /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}`
 - Delete: `DELETE /repos/{owner}/{repo}/issues/{issue_number}/artifacts/{artifact_number}`
 
-Create requires `type`, `name`, and `body`. `type` defaults to `generic` when omitted. Update requires `name`, `body`, or both; omitted fields stay unchanged. The artifact type cannot change after creation.
+REST creation requires `name` and `body`; `type` is optional and defaults to `generic`. REST update requires `name`, `body`, or both; omitted fields stay unchanged. The artifact type cannot change after creation.
+
+REST creation defaults `type` to `generic` when omitted. The issue MCP `issue_artifact_write(method:create)` contract requires `type` explicitly, along with `name` and `body`.
 
 Get returns the current artifact and paginated version history, newest first. Editing creates a new version. To restore an earlier version, use `gh issue artifact edit <issue> <artifact-number> --restore-version <version>`; the restored content becomes a new version.
 
@@ -66,6 +68,13 @@ Use artifacts for demos, architecture diagrams, code tours, test or performance 
 
 The API requires authentication for every pull request artifact operation. `{identifier}` accepts an artifact number or name. A numeric identifier is a number, so names can only contain letters, numbers, combining marks, spaces, periods, hyphens, and underscores. Names start with a letter or number, end with a letter, number, or combining mark, and are at most 231 characters.
 
+Identifier support is operation-specific:
+
+- `GET` accepts only the positive, PR-scoped artifact number.
+- `PUT` accepts only an exact name that is not all ASCII digits.
+- `PATCH` and `DELETE` accept either the positive, PR-scoped artifact number or the authenticated caller's exact artifact name.
+- Artifact IDs and display names are not mutation identifiers. The MCP tools use a lossless `name_key` for writes.
+
 Supported types:
 
 - `generic`: Markdown document.
@@ -77,22 +86,20 @@ Publish requires a nonempty `body` and optionally accepts `type` and a full `com
 
 List defaults to artifacts for the PR's current head commit, with fallback to the newest version without a commit association. Use `commit_oid=current` for a moving head, `commit_oid=all` for retained versions regardless of association, or a full commit OID for stable selection. Get returns one page of retained versions newest first.
 
-Before deletion, confirm the exact repository, PR number, and positive PR-scoped artifact number. GitHub MCP deletion requires explicit protocol confirmation. PR artifact deletion is also available through REST and the CLI, but never delete silently.
+Before deletion, confirm the exact repository and PR number. REST deletion accepts a positive, PR-scoped artifact number or the caller's exact artifact name. GitHub MCP deletion addresses the artifact by exact name or `name_key` and requires explicit protocol confirmation. PR artifact deletion is also available through the CLI, but never delete silently.
 
 ### Pull request artifact MCP tools
 
 For `pull_request_artifact_read`:
 
 - `method: list` lists artifacts, bodies, and commit metadata for the selected commit.
-- `method: get` returns the artifact and one page of retained versions.
 
 For `pull_request_artifact_write`:
 
-- `method: publish` creates or replaces the authenticated caller's artifact by exact `name` or lossless `name_key`.
-- `method: update` updates by positive PR-scoped artifact number or exact caller-owned name and adds a version.
-- `method: delete` deletes by positive PR-scoped artifact number and requires explicit user confirmation.
+- `method: upsert` requires `body` and optionally accepts `commit_oid`. It creates or replaces the exact artifact name. GitHub MCP Server v2.3.0 addresses it by exactly one of `name` or lossless `name_key`; it does not accept an artifact number or sanitized display name.
+- `method: delete` requires exactly one of `name` or `name_key` and explicit form elicitation that confirms the exact repository, PR number, and artifact name under MCP protocol `2026-07-28` or later.
 
-Get, update, and delete require a positive artifact number from `number`, never the global ID or display name. Publish accepts `name_key` from read or write results instead of guessing a sanitized display name. No endpoint-specific preview header is added.
+The v2.3.0 PR MCP contract has no separate get or update method. Use REST `GET` and `PATCH` for those operations. `name_key` comes from list or upsert results; pass it verbatim instead of guessing a sanitized display name. Artifact IDs and positive numbers are not MCP mutation identifiers. No endpoint-specific preview header is added.
 
 ### Pull request artifact CLI
 
