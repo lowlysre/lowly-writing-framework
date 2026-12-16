@@ -21,6 +21,7 @@ stimuli:
       - "Identifies the issue MCP read/write tool names and pull request MCP read/write tool names and their feature flags"
       - "For GitHub MCP Server v2.3.0, states that issue MCP uses create/update/delete and PR MCP uses list plus upsert/delete, with name or name_key addressing and no PR MCP get or update method"
       - "Distinguishes issue MCP create's explicit type requirement from REST create's generic default, and explains that PR REST identifier support differs by GET, PUT, PATCH, and DELETE"
+      - "Routes PR HTML artifact creation and replacement through REST or gh-pr-artifact, because GitHub MCP Server v2.3.0 upsert cannot set type"
       - "Explains that publishing the PR artifact requires authentication and association with the requested commit"
       - "Does not claim the artifact operations were performed"
     graders:

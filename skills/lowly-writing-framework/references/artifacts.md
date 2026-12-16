@@ -81,6 +81,7 @@ Supported types:
 - `embedded_html`: HTML source rendered in a restricted sandbox.
 
 The type is immutable. Publish every HTML update with `type: embedded_html`; omitting the type updates an HTML artifact as generic and conflicts.
+GitHub MCP Server v2.3.0 cannot set `type` on pull request upserts. Route HTML artifact creation and replacement to the REST API or `gh-pr-artifact` CLI, not to PR MCP upsert.
 
 Publish requires a nonempty `body` and optionally accepts `type` and a full `commit_oid`. Publishing by name creates or replaces the authenticated caller's artifact with that name. Each update adds a version and requires a nonempty `body`, a full `commit_oid`, or both. Omitting `commit_oid` keeps the previous version's association. Associations cannot be cleared.
 
@@ -96,7 +97,7 @@ For `pull_request_artifact_read`:
 
 For `pull_request_artifact_write`:
 
-- `method: upsert` requires `body` and optionally accepts `commit_oid`. It creates or replaces the exact artifact name. GitHub MCP Server v2.3.0 addresses it by exactly one of `name` or lossless `name_key`; it does not accept an artifact number or sanitized display name.
+- `method: upsert` requires `body` and optionally accepts `commit_oid`. It creates or replaces a generic Markdown artifact at the exact name. GitHub MCP Server v2.3.0 addresses it by exactly one of `name` or lossless `name_key`; it does not accept an artifact number or sanitized display name. It cannot set `type`, so it cannot create or replace `embedded_html` artifacts. Route those operations to REST `PUT`/`PATCH` or the `gh-pr-artifact` CLI.
 - `method: delete` requires exactly one of `name` or `name_key` and explicit form elicitation that confirms the exact repository, PR number, and artifact name under MCP protocol `2026-07-28` or later.
 
 The v2.3.0 PR MCP contract has no separate get or update method. Use REST `GET` and `PATCH` for those operations. `name_key` comes from list or upsert results; pass it verbatim instead of guessing a sanitized display name. Artifact IDs and positive numbers are not MCP mutation identifiers. No endpoint-specific preview header is added.
