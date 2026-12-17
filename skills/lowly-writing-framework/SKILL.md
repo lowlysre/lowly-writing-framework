@@ -30,7 +30,7 @@ Voice, tone, humor, punctuation preferences, and phrasing taste are out of scope
 - When design feedback is in scope → `references/separation-of-concerns.md` (optional design-review guidance for concrete business-rule/I/O concerns)
 - Checking a draft for banned AI-era phrases → `references/banned-phrases.md`
 - Writing an artifact whose real actor is another AI even though it's attributed to a human, invoked explicitly ("meat proxy mode") → `references/meat-proxy-mode.md`
-- Posting or editing anything directly through the `gh` CLI → `references/gh-cli.md` (fetch-before-edit, shell-escaping, `-f`/`-F`, re-fetch-to-verify, line-anchored suggested edits, staging a pending review for the user to submit, reading existing review comments and replying to them in a staged review, review-thread replies and resolving, `gh discussion` and GraphQL-only discussion mutations)
+- Posting or editing anything directly through the `gh` CLI → `references/gh-cli.md` (fetch-before-edit, shell-escaping, `-f`/`-F`, re-fetch-to-verify, line-anchored suggested edits, staging a pending review for the user to submit, reading existing review comments and replying to them in a staged review, review-thread replies and resolving, Copilot and human review re-requests, `gh discussion` and GraphQL-only discussion mutations)
 - Drafting a PR, issue, or discussion body → also read the `Bodies` sections of `references/calibration-examples.md`, plus its `PR Testing section` and `PR author annotations` section for a PR (before/after pairs for the judgment-call rules; skip the file for review comments, code comments, and docs). In meat proxy mode, read its `Meat proxy mode` section too
 
 ## Formatting
