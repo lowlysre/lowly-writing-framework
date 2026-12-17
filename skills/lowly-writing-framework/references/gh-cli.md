@@ -173,7 +173,11 @@ gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$
 ```
 
   The guard fails the query instead of returning a partial list, since a thread on a later page can make a review look fully fixed. Past 100 of either, page both connections with `pageInfo.endCursor` and group only once every page is in. Then hide each qualifying review (`PRR_...`) with `gh api graphql -f query='mutation($id:ID!){minimizeComment(input:{subjectId:$id,classifier:RESOLVED}){minimizedComment{isMinimized}}}' -f id=<PRR_id>`. A `null` `resolutionReason` on a resolved thread is a plain resolve; check its reply was a Done before counting it
-- Re-request review with `gh api repos/{owner}/{repo}/pulls/<n>/requested_reviewers -f 'reviewers[]=<login>'`, one `-f` per reviewer
+- Re-request human or team reviewers with `gh api repos/{owner}/{repo}/pulls/<n>/requested_reviewers -f 'reviewers[]=<login>'`, one `-f` per reviewer
+- Re-request Copilot through its dedicated endpoint, not `requested_reviewers` and not GraphQL `requestReviews`: `gh api --method POST repos/{owner}/{repo}/pulls/<n>/copilot-code-review --jq '{node_id,state}'`
+  - A `201` with `state: "PENDING"` created the request. A `409` means a Copilot review request is already pending, so don't send another request or retry
+  - [GitHub's Copilot code review API](https://docs.github.com/en/rest/pulls/copilot-code-review) says every call expresses intent to start a new review, and 409 means no new request was created when a request is already pending
+  - Existing human and team review requests stay unchanged. Report authentication, eligibility, quota, effort, rate-limit, or service failures from the API instead of falling back to GraphQL or claiming a UI-only blocker
 - Verify each reply with `gh api repos/{owner}/{repo}/pulls/comments/<id> --jq .body`, per `Verifying what landed`, and confirm the thread state by re-running the list query
 
 ## Discussions
