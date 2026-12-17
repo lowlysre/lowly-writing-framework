@@ -135,8 +135,9 @@ A Copilot code review leaves a top-level review in the PR timeline, with zero or
 
 ## After the round
 
-- Re-request review from each human or team reviewer who left blocking feedback or an open thread. Re-request Copilot through the dedicated `copilot-code-review` REST endpoint, not `requested_reviewers` or GraphQL. Wait until the push and replies are in, so the notification lands on a PR whose threads already show outcomes
-  - Human and team reviewers use `gh api repos/{owner}/{repo}/pulls/<n>/requested_reviewers -f 'reviewers[]=<login>'`
+- Re-request review from each human, team, or Copilot reviewer who left blocking feedback or an open thread. Wait until the push and replies are in, so the notification lands on a PR whose threads already show outcomes
+  - Human reviewers use `gh api repos/{owner}/{repo}/pulls/<n>/requested_reviewers -f 'reviewers[]=<user-login>'`
+  - Team reviewers use `gh api repos/{owner}/{repo}/pulls/<n>/requested_reviewers -f 'team_reviewers[]=<team-slug>'`
   - Copilot use `gh api --method POST repos/{owner}/{repo}/pulls/<n>/copilot-code-review --jq '{node_id,state}'`
   - A `201` means the request is pending. A `409` means the request is already pending, so stop
   - Report API eligibility, quota, effort, rate-limit, or service failures instead of retrying through another endpoint

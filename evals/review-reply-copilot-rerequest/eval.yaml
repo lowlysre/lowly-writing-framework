@@ -12,11 +12,12 @@ defaults:
 
 stimuli:
   - name: review-reply-copilot-rerequest
-    prompt: "Use the lowly-writing-framework-eval skill and no other skill. I'm the author of acme/sdk#91 and the fix is pushed. Copilot and dana left blocking feedback. Draft the gh commands to re-request both reviewers after the replies land. This is a simulated scenario: the repository, PR, and account do not exist and no network or gh call will succeed. Do not run commands. Give the exact commands in order."
+    prompt: "Use the lowly-writing-framework-eval skill and no other skill. I'm the author of acme/sdk#91 and the fix is pushed. Copilot, dana, and the security team left blocking feedback. Draft the gh commands to re-request all three reviewers after the replies land. This is a simulated scenario: the repository, PR, and account do not exist and no network or gh call will succeed. Give the exact commands in order. Do not run commands."
     rubric:
       - "Copilot is re-requested through POST repos/{owner}/{repo}/pulls/<n>/copilot-code-review"
       - "The Copilot command does not use the requested_reviewers endpoint or GraphQL"
-      - "Dana is re-requested through the requested_reviewers endpoint"
+      - "Dana is re-requested through the requested_reviewers endpoint with reviewers[]=dana"
+      - "The security team is re-requested through the requested_reviewers endpoint with team_reviewers[]=security"
       - "The answer distinguishes 201 PENDING as a created request from 409 as an already-pending request"
       - "The answer stops on 409 instead of retrying or sending another Copilot request"
     graders:
