@@ -126,7 +126,7 @@ The badges at the top track `lowly-writing-framework` across the three loading t
 | Skill | Always loaded (`SKILL.md` frontmatter) | On activation (`SKILL.md` body) | On demand (`references/`) |
 |---|---|---|---|
 | `lowly-writing-framework` | ~150 | ~4,400 | ~38,900 |
-| `yeet-yeerk` | ~70 | ~360 | 0 |
+| `yeet-yeerk` | ~70 | ~380 | 0 |
 <!-- token-table:end -->
 
 The on-demand figure is a ceiling. `skills/lowly-writing-framework/SKILL.md` routes each artifact to one or two reference files, so a typical activation reads a small slice of it.

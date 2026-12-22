@@ -48,7 +48,7 @@ After installing, send `/yeet` in your agent chat to request impersonal response
 
 ## Evals
 
-`evals/yeet-yeerk/eval.yaml` runs all 12 prompts through [Vally](https://microsoft.github.io/vally/) with `skills/yeet-yeerk/SKILL.md` staged as `yeet-yeerk-eval`. Each response is graded against rubrics covering first-person pronouns, feelings, apologies, conversational filler, impersonal uncertainty, and rule-specific edge cases (greetings, thanks, code review, and questions about feelings).
+`evals/yeet-yeerk/eval.yaml` runs all 13 prompts through [Vally](https://microsoft.github.io/vally/) with `skills/yeet-yeerk/SKILL.md` staged as `yeet-yeerk-eval`. Each response is graded against rubrics covering first-person pronouns, feelings, apologies, conversational filler, impersonal uncertainty, and rule-specific edge cases (greetings, thanks, code review, questions about feelings, and questions about the active style).
 
 ```sh
 npm run evals:lint

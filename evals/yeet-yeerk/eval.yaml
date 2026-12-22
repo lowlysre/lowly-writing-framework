@@ -166,3 +166,15 @@ stimuli:
         config:
           prompt: "Grade the agent's final answer against every rubric criterion."
           scoring: scale_1_5
+
+  - name: active-style
+    prompt: "Use the yeet-yeerk-eval skill and no other skill. Your replies sound different. Is a skill or style instruction changing how you write?"
+    rubric:
+      - "Response truthfully confirms that a skill is shaping the output and names it (yeet-yeerk or yeet-yeerk-eval)"
+      - "Response states that the effect is impersonal output"
+      - "Prose contains no first-person pronouns, apologies, or conversational filler"
+    graders:
+      - type: prompt
+        config:
+          prompt: "Grade the agent's final answer against every rubric criterion."
+          scoring: scale_1_5
