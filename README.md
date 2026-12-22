@@ -125,7 +125,7 @@ The badges at the top track `lowly-writing-framework` across the three loading t
 <!-- token-table:start -->
 | Skill | Always loaded (`SKILL.md` frontmatter) | On activation (`SKILL.md` body) | On demand (`references/`) |
 |---|---|---|---|
-| `lowly-writing-framework` | ~150 | ~4,400 | ~38,600 |
+| `lowly-writing-framework` | ~150 | ~4,400 | ~38,900 |
 | `yeet-yeerk` | ~70 | ~360 | 0 |
 <!-- token-table:end -->
 
