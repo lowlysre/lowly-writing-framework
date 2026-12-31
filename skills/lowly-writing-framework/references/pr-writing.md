@@ -1,6 +1,6 @@
 # PR titles, issue-closing rules, testing, author annotations, AI watermark
 
-Loaded from `SKILL.md` when drafting or editing a PR title or body. Body-structure rules shared with issue bodies (fill-template, Context section, length ceiling, diagrams) live in `references/body-writing.md`, read both before drafting a substantial PR body.
+Body-structure rules shared with issue bodies live in `references/body-writing.md`, read both before drafting a substantial PR body.
 
 ## Titles
 
@@ -10,9 +10,9 @@ Defer to the local repo's convention first: check CONTRIBUTING, PR templates, an
 
 **Issue link goes inline when a sentence carries it, standalone when none does.** `Guards the rotation step, fixes owner/repo#4512` beats a trailer line whenever the fix has a natural home in a sentence, but a standalone `Closes owner/repo#123` line (first or last) is fine at any body size, don't contort a sentence just to embed it.
 
-**Every issue reference closes, no exceptions.** Use `fixes`/`closes`/`resolves owner/repo#123` for the issue the PR addresses, same-repo or cross-repo, even when manual follow-up steps remain, listing those steps in the body doesn't downgrade the link to `Part of owner/repo#123` or `Relates to owner/repo#123`. `Part of owner/repo#123`/`Relates to owner/repo#123` is never correct, full stop. Write the reference plain, never in backticks, GitHub only autolinks `owner/repo#123` as one contiguous run: backticking the whole thing, or only the `owner/repo` part with `#123` bare next to it, leaves inert text, not a single autolinkable run. Text with the right keyword still isn't proof the link took, verify it against the API per `references/self-check.md`'s mechanical checks.
+**Every issue reference closes, no exceptions.** Use `fixes`/`closes`/`resolves owner/repo#123` for the issue the PR addresses, same-repo or cross-repo, even when manual follow-up steps remain, listing those steps in the body doesn't downgrade the link to `Part of owner/repo#123` or `Relates to owner/repo#123`. Those two forms are never correct, full stop. Write the reference plain, with no backticks around any part of it, per `SKILL.md` Formatting. Text with the right keyword still isn't proof the link took, verify it against the API per `references/self-check.md`'s mechanical checks.
 
-**When this PR only covers a slice of an issue, narrow the issue instead of the link.** Don't reach for `Part of owner/repo#123` because the PR won't fully resolve the parent, that trades an explicit link for a vague one. File (or reuse) a sub-issue scoped to exactly what this PR delivers, link the sub-issue under the parent tracking issue, and close the sub-issue from this PR with a normal keyword. The parent stays open and shows the relationship through the sub-issue, the PR still gets its explicit close. If no issue at all exists yet for a PR, the same rule applies: make one scoped to what the PR does (asking the user first if scope or ownership is unclear), don't ship a PR with no closing reference.
+**When this PR only covers a slice of an issue, narrow the issue instead of the link.** File (or reuse) a sub-issue scoped to exactly what this PR delivers, link the sub-issue under the parent tracking issue, and close the sub-issue from this PR with a normal keyword. The parent stays open and shows the relationship through the sub-issue, the PR still gets its explicit close. If no issue at all exists yet for a PR, the same rule applies: make one scoped to what the PR does (asking the user first if scope or ownership is unclear), don't ship a PR with no closing reference.
 
 ## Testing section
 
@@ -53,7 +53,7 @@ A small aside about a specific line or file, one that doesn't change a reviewer'
 
 ## AI watermark
 
-Append `<!--:robot:-->` as its own line at the very end of every PR body, after any `<details>` block or trailer, GitHub renders an HTML comment as nothing, so it marks the body as AI-authored without costing the reader any attention. Applies to PR bodies and PR/review comments only, not README/doc prose, code comments, or issue bodies/comments. Same rule for review comments lives in `references/review-comments.md`; replies to review threads follow `references/review-replies.md`.
+Append `<!--:robot:-->` as its own line at the very end of every PR body, after any `<details>` block or trailer, GitHub renders an HTML comment as nothing, so it marks the body as AI-authored without costing the reader any attention. Applies to PR bodies and PR/review comments only, not README/doc prose, code comments, or issue bodies/comments.
 
 ## Pull request artifacts
 

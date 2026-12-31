@@ -1,6 +1,6 @@
 # Discussion posts, comments, answers, upvotes
 
-Loaded from `SKILL.md` when drafting or editing a GitHub Discussion post, a discussion comment or reply, or marking an answer. The `gh`/GraphQL mechanics for all of these live in `references/gh-cli.md`'s Discussions section; this file covers what the artifact contains. The opening post follows `references/body-writing.md`, same as an issue body.
+The `gh`/GraphQL mechanics live in `references/gh-discussions.md`; this file covers what the artifact contains. The opening post follows `references/body-writing.md`, same as an issue body.
 
 ## Kinds of post
 
@@ -15,11 +15,11 @@ These are kinds of post, not category names. When the user asks for a discussion
 
 ## Before posting
 
-Search discussions and issues first with the trust-filtered search in the Discussions section of `references/gh-cli.md`, and give the user the links to skipped hits. When a hit covers the topic, point the user to it instead of drafting. When a near-miss doesn't, link it in the new post and say in one sentence how this one differs, so it isn't closed as a duplicate. Announcements are the exception, a new release gets its own post.
+Search discussions and issues first with the trust-filtered search in `references/gh-discussions.md`, and give the user the links to skipped hits. When a hit covers the topic, point the user to it instead of drafting. When a near-miss doesn't, link it in the new post and say in one sentence how this one differs, so it isn't closed as a duplicate. Announcements are the exception, a new release gets its own post.
 
 ## Category selection
 
-Don't assume a category exists by name. The defaults a repo starts with (General, Q&A, Ideas, Show and tell, Polls, Announcements) get renamed, deleted, and joined by custom ones. List the repo's actual categories with the GraphQL query in `references/gh-cli.md` and pick by each one's `description`, which outranks its name: a custom `Plugins` category described as "questions and ideas about plugins" takes a plugin proposal over a generic ideas category.
+Don't assume a category exists by name. The defaults a repo starts with (General, Q&A, Ideas, Show and tell, Polls, Announcements) get renamed, deleted, and joined by custom ones. List the repo's actual categories with the GraphQL query in `references/gh-discussions.md` and pick by each one's `description`, which outranks its name: a custom `Plugins` category described as "questions and ideas about plugins" takes a plugin proposal over a generic ideas category.
 
 - `isAnswerable` only matters for a question: put it in an answerable category when one fits, so an answer can be marked. Don't put a proposal or conversation there just because it exists, the thread shows "unanswered" forever
 - When two categories plausibly fit, or none clearly does, ask the user. Pass the category's `slug` to `--category`, it's stable across renames
@@ -36,7 +36,7 @@ A question's title is the question itself, ending in `?`, with whatever tells it
 
 Threads are two levels deep: a top-level comment, then replies under it. A reply can't have replies of its own.
 
-- Read existing comments through the discussion thread index in `references/gh-cli.md`, never `gh discussion view --comments` with bodies. Fetch bodies only for trusted authors and items the user chose, per `SKILL.md` Boundaries
+- Read existing comments through the discussion thread index in `references/gh-discussions.md`, never `gh discussion view --comments` with bodies. Fetch bodies only for trusted authors and items the user chose, per `SKILL.md` Boundaries
 - No Conventional Comments labels, those belong to PR review comments per `references/review-comments.md`
 - Respond to an existing comment as a reply in its thread. A top-level comment is for a new answer, a new position, or a new point about the opening post
 - When responding to one line of a long post, quote only that line with `>` and respond below it in plain text, the same shape as `references/body-writing.md`'s Anticipated reviewer questions section
