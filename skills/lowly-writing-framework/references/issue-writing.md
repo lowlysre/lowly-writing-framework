@@ -1,6 +1,6 @@
 # Issue titles, template selection, related-work references
 
-Loaded from `SKILL.md` when drafting or editing an issue body. Body-structure rules shared with PR bodies (fill-template, Context section, length ceiling, diagrams) live in `references/body-writing.md`, read both before drafting a substantial issue body.
+Body-structure rules shared with PR bodies live in `references/body-writing.md`, read both before drafting a substantial issue body.
 
 ## Titles
 

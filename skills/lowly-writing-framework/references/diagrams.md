@@ -1,6 +1,6 @@
 # Diagrams, maps, and 3D models in PR/issue bodies and docs
 
-Loaded from `SKILL.md` whenever a diagram, map, or model is going into a PR body, issue body, or doc. Covers which format to pick and the GitHub-rendering mechanics for it, not body structure, see `references/body-writing.md` for when to use one and where it fits inside a body.
+Covers which format to pick and the GitHub-rendering mechanics for it, not body structure, see `references/body-writing.md` for when to use one and where it fits inside a body.
 
 ## Choosing the format
 

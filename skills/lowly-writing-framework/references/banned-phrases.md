@@ -1,6 +1,6 @@
 # Banned phrases
 
-Loaded from `SKILL.md` when running a final self-check, or whenever a phrase below appears mid-draft. This file targets the AI-specific vintage that has crept into PR prose since 2023; general business clichés are a phrasing-taste call and belong to whatever voice-pack skill is layered on top.
+This file targets the AI-specific vintage that has crept into PR prose since 2023; general business clichés are a phrasing-taste call and belong to whatever voice-pack skill is layered on top.
 
 The test: would a senior engineer write this phrase in a Slack message to a colleague? If not, cut it or say the specific thing. A hit is a phrase of one of these shapes, not only the examples listed. A word inside an identifier or quoted error string isn't a hit.
 

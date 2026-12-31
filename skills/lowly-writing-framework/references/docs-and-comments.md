@@ -1,8 +1,6 @@
 # Docs & code comments
 
-Loaded from `SKILL.md` when writing or editing a README, wiki, module doc, or code comment.
-
-These describe the system **as it is now**. The history (why it changed, what it used to do, what issue prompted it) belongs in the PR body or commit message, never in the file.
+READMEs, wikis, module docs, and code comments describe the system **as it is now**. The history (why it changed, what it used to do, what issue prompted it) belongs in the PR body or commit message, never in the file.
 
 - Present tense, declarative: "This function retries on transient errors," not "was updated to retry"
 - No narrative or migration breadcrumbs: "used to own", "previously handled", "was removed", "no longer", "a scan found X", "as of #123". If it's not true today, delete it instead of explaining what changed
